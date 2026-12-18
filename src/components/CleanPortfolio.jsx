@@ -54,7 +54,7 @@ export default function CleanPortfolio() {
   const tabs = [
     { id: 'overview', label: 'Overview' },
     { id: 'ai-systems', label: 'AI Automation (3)' },
-    { id: 'migrations', label: 'Laravel Migrations (4)' },
+    { id: 'migrations', label: 'Laravel & Backend (5)' },
     { id: 'stack', label: 'Tech Stack & Credentials' },
   ];
 
@@ -486,10 +486,14 @@ export default function CleanPortfolio() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {migrationCaseStudies.map((cs) => (
+                {migrationCaseStudies.map((cs, idx) => (
                   <article
                     key={cs.id}
-                    className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg overflow-hidden flex flex-col justify-between"
+                    className={`bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg overflow-hidden flex flex-col justify-between ${
+                      idx === migrationCaseStudies.length - 1 && migrationCaseStudies.length % 2 === 1
+                        ? 'md:col-span-2'
+                        : ''
+                    }`}
                   >
                     <div>
                       {cs.image ? (
