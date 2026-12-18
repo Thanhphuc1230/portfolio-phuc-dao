@@ -15,6 +15,7 @@ import {
   Workflow,
   Database,
   Mail,
+  Phone,
   FileCode2,
   Award,
 } from 'lucide-react';
@@ -84,17 +85,24 @@ export default function CleanPortfolio() {
           {/* Right: Secondary outline action buttons */}
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href={profileData.github}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={profileData.phoneHref}
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-xs font-medium text-[#475569] hover:text-[#0F172A] hover:border-[#CBD5E1] transition-colors tabular-nums"
+            >
+              <Phone className="w-3.5 h-3.5" strokeWidth={1.8} />
+              <span>{profileData.phone}</span>
+            </a>
+            <a
+              href={`mailto:${profileData.email}`}
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-xs font-medium text-[#475569] hover:text-[#0F172A] hover:border-[#CBD5E1] transition-colors"
             >
-              <FileCode2 className="w-3.5 h-3.5" strokeWidth={1.8} />
-              <span>GitHub</span>
+              <Mail className="w-3.5 h-3.5" strokeWidth={1.8} />
+              <span className="hidden lg:inline">{profileData.email}</span>
+              <span className="lg:hidden">Email</span>
             </a>
             <button
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-xs font-medium text-[#475569] hover:text-[#0F172A] hover:border-[#CBD5E1] transition-colors cursor-pointer"
+              title="Copy email address"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-xs font-medium text-[#475569] hover:text-[#0F172A] hover:border-[#CBD5E1] transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
@@ -104,8 +112,7 @@ export default function CleanPortfolio() {
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" strokeWidth={1.8} />
-                  <span className="hidden md:inline">{profileData.email}</span>
-                  <span className="md:hidden">Email</span>
+                  <span className="sm:hidden">Copy Email</span>
                 </>
               )}
             </button>
@@ -153,7 +160,7 @@ export default function CleanPortfolio() {
               {profileData.experience}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <a
                 href={profileData.upworkUrl}
                 target="_blank"
@@ -163,19 +170,35 @@ export default function CleanPortfolio() {
                 <span>View Upwork Profile</span>
                 <ExternalLink className="w-4 h-4" strokeWidth={1.8} />
               </a>
-              <button
-                onClick={() => setActiveTab('ai-systems')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+              <a
+                href={`mailto:${profileData.email}`}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
               >
-                <Cpu className="w-4 h-4 text-[#475569]" strokeWidth={1.8} />
-                <span>Explore AI Systems</span>
-              </button>
+                <Mail className="w-4 h-4 text-[#475569]" strokeWidth={1.8} />
+                <span>Send Email</span>
+              </a>
+              <a
+                href={profileData.phoneHref}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors tabular-nums"
+              >
+                <Phone className="w-4 h-4 text-[#475569]" strokeWidth={1.8} />
+                <span>{profileData.phone}</span>
+              </a>
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
               >
-                <Mail className="w-4 h-4" strokeWidth={1.8} />
-                <span>{copied ? 'Email Copied' : profileData.email}</span>
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-600" strokeWidth={1.8} />
+                    <span className="text-emerald-700">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" strokeWidth={1.8} />
+                    <span>{profileData.email}</span>
+                  </>
+                )}
               </button>
             </div>
           </div>
@@ -672,20 +695,36 @@ export default function CleanPortfolio() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={`mailto:${profileData.email}`}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#475569]" strokeWidth={1.8} />
+                <span>{profileData.email}</span>
+              </a>
+
+              <a
+                href={profileData.phoneHref}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors tabular-nums"
+              >
+                <Phone className="w-4 h-4 text-[#475569]" strokeWidth={1.8} />
+                <span>{profileData.phone}</span>
+              </a>
+
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-sm font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
               >
                 {copied ? (
                   <>
                     <Check className="w-4 h-4 text-emerald-600" strokeWidth={1.8} />
-                    <span>Copied {profileData.email}</span>
+                    <span className="text-emerald-700">Copied</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-4 h-4 text-[#475569]" strokeWidth={1.8} />
-                    <span>{profileData.email}</span>
+                    <span>Copy Email</span>
                   </>
                 )}
               </button>
@@ -710,7 +749,19 @@ export default function CleanPortfolio() {
           <div>
             © 2026 {profileData.displayName}. Built with React, Tailwind CSS &amp; Clean B2B SaaS Principles.
           </div>
-          <div className="flex items-center gap-4 font-mono">
+          <div className="flex flex-wrap items-center gap-4 font-mono tabular-nums">
+            <a
+              href={profileData.phoneHref}
+              className="hover:text-[#0F172A] transition-colors"
+            >
+              {profileData.phone}
+            </a>
+            <a
+              href={`mailto:${profileData.email}`}
+              className="hover:text-[#0F172A] transition-colors"
+            >
+              {profileData.email}
+            </a>
             <a
               href={profileData.github}
               target="_blank"

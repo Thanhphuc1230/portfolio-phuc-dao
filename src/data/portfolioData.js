@@ -9,6 +9,8 @@ export const profileData = {
     "3+ years production experience in PHP/Laravel, RESTful APIs, MySQL/PostgreSQL (pgvector), Redis, Docker, Cloudflare, and LLM Integrations (OpenAI, Gemini, Claude).",
   bio: "I build production-grade AI automations (RAG chatbots, n8n workflows, Document OCR) and modernize legacy PHP/.NET applications to Laravel without losing data, SEO rankings, or uptime.",
   email: "phucdao.dev@gmail.com",
+  phone: "0706405646",
+  phoneHref: "tel:+84706405646",
   github: "https://github.com/Thanhphuc1230",
   linkedin: "https://www.linkedin.com/in/daothanhphuc/",
   upworkUrl: "https://www.upwork.com/freelancers/~01b0512e0a06bf8037",
