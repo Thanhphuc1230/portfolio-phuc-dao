@@ -54,7 +54,7 @@ export default function CleanPortfolio() {
   const tabs = [
     { id: 'overview', label: 'Overview' },
     { id: 'ai-systems', label: 'AI Automation (3)' },
-    { id: 'migrations', label: 'Laravel & Backend (5)' },
+    { id: 'migrations', label: 'Laravel & Backend (6)' },
     { id: 'stack', label: 'Tech Stack & Credentials' },
   ];
 
@@ -548,13 +548,33 @@ export default function CleanPortfolio() {
                           </span>
                         </div>
 
-                        <h3 className="text-base font-bold text-[#0F172A] leading-snug">
-                          {cs.title}
-                        </h3>
+                        <div>
+                          <h3 className="text-base font-bold text-[#0F172A] leading-snug">
+                            {cs.title}
+                          </h3>
+                          {cs.role && (
+                            <p className="text-xs font-medium text-[#64748B] mt-0.5">
+                              Role: {cs.role}
+                            </p>
+                          )}
+                        </div>
 
                         <p className="text-sm text-[#475569] leading-relaxed">
                           {cs.summary}
                         </p>
+
+                        {cs.skills && (
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {cs.skills.map((skill) => (
+                              <span
+                                key={skill}
+                                className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0]"
+                              >
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
 
